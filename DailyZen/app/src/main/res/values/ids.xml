@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="cardControls" type="id" />
+    <item name="tvControlsTitle" type="id" />
+    <item name="toolbarSettings" type="id" />
+    <item name="action_system_settings" type="id" />
+    <item name="btnExport" type="id" />
+    <item name="action_settings" type="id" />
+    <item name="nav_eating" type="id" />
+</resources>

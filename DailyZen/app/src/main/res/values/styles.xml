@@ -1,0 +1,44 @@
+<resources>
+    <!-- Buttons -->
+    <style name="DailyZen.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/dz_primary_gold</item>
+        <item name="android:textColor">@color/dz_on_primary</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="DailyZen.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/dz_primary_gold</item>
+        <item name="strokeColor">@color/dz_primary_gold</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <!-- Typography -->
+    <style name="DailyZen.H1">
+        <item name="android:textSize">30sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/dz_charcoal</item>
+    </style>
+    <style name="DailyZen.Body">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/dz_charcoal</item>
+    </style>
+
+
+
+    <style name="MoodEmojiStyle">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:padding">4dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+    </style>
+
+
+</resources>

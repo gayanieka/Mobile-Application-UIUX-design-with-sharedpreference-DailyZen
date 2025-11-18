@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <!-- Top App Bar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbarTop"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="Profile"
+            app:titleCentered="true"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:contentInsetStartWithNavigation="0dp" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Content -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Avatar + labels -->
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/headerAvatar"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:contentDescription="@string/app_name"
+                app:srcCompat="@drawable/ic_avatar"
+                app:strokeColor="?attr/colorOutline"
+                app:strokeWidth="1dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/headerName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Your Name"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:layout_marginStart="12dp"
+                android:textColor="?attr/colorOnBackground"
+                app:layout_constraintStart_toEndOf="@id/headerAvatar"
+                app:layout_constraintTop_toTopOf="@id/headerAvatar"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/headerEmail"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="you@example.com"
+                android:textColor="?attr/colorOnBackground"
+                app:layout_constraintStart_toStartOf="@id/headerName"
+                app:layout_constraintTop_toBottomOf="@id/headerName"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Streak ring -->
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progressStreak"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_marginTop="24dp"
+                app:indicatorSize="64dp"
+                app:trackThickness="6dp"
+                app:indicatorColor="?attr/colorPrimary"
+                app:trackColor="?attr/colorOutline"
+                app:layout_constraintTop_toBottomOf="@id/headerAvatar"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/tvStreak"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0-day streak"
+                android:textStyle="bold"
+                android:layout_marginStart="12dp"
+                android:textColor="?attr/colorOnBackground"
+                app:layout_constraintStart_toEndOf="@id/progressStreak"
+                app:layout_constraintTop_toTopOf="@id/progressStreak"
+                app:layout_constraintBottom_toBottomOf="@id/progressStreak" />
+
+            <!-- Editable fields -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:layout_constraintTop_toBottomOf="@id/progressStreak"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Display name"
+                    android:inputType="textPersonName" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilEmail"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/tilName"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Email"
+                    android:inputType="textEmailAddress" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSave"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Save"
+                android:layout_marginTop="12dp"
+                android:enabled="false"
+                app:icon="@drawable/ic_round_check"
+                app:iconPadding="8dp"
+                app:layout_constraintTop_toBottomOf="@id/tilEmail"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Weekly progress "chart" (no external libs) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardWeekly"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:cardCornerRadius="20dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="?attr/colorOutline"
+                app:layout_constraintTop_toBottomOf="@id/btnSave"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Weekly Progress"
+                        android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:textColor="?attr/colorOnBackground"
+                        android:paddingBottom="8dp"/>
+
+                    <!-- SUNDAY -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingTop="4dp">
+
+                        <TextView
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:text="Sun"/>
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/progSun"
+                            style="@style/Widget.Material3.LinearProgressIndicator"
+                            android:layout_width="0dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:max="100"/>
+                    </LinearLayout>
+
+                    <!-- MON -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingTop="4dp">
+
+                        <TextView
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:text="Mon"/>
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/progMon"
+                            style="@style/Widget.Material3.LinearProgressIndicator"
+                            android:layout_width="0dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:max="100"/>
+                    </LinearLayout>
+
+                    <!-- TUE -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingTop="4dp">
+
+                        <TextView
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:text="Tue"/>
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/progTue"
+                            style="@style/Widget.Material3.LinearProgressIndicator"
+                            android:layout_width="0dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:max="100"/>
+                    </LinearLayout>
+
+                    <!-- WED -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingTop="4dp">
+
+                        <TextView
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:text="Wed"/>
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/progWed"
+                            style="@style/Widget.Material3.LinearProgressIndicator"
+                            android:layout_width="0dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:max="100"/>
+                    </LinearLayout>
+
+                    <!-- THU -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingTop="4dp">
+
+                        <TextView
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:text="Thu"/>
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/progThu"
+                            style="@style/Widget.Material3.LinearProgressIndicator"
+                            android:layout_width="0dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:max="100"/>
+                    </LinearLayout>
+
+                    <!-- FRI -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingTop="4dp">
+
+                        <TextView
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:text="Fri"/>
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/progFri"
+                            style="@style/Widget.Material3.LinearProgressIndicator"
+                            android:layout_width="0dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:max="100"/>
+                    </LinearLayout>
+
+                    <!-- SAT + logout button lives in the same row per your structure -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp">
+
+                        <TextView
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:text="Sat"/>
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/progSat"
+                            style="@style/Widget.Material3.LinearProgressIndicator"
+                            android:layout_width="0dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:max="100"/>
+
+
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLogout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Logout"
+                        android:layout_marginTop="12dp"
+                        app:backgroundTint="@color/darkblue"
+                        android:textColor="@color/white"/>
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

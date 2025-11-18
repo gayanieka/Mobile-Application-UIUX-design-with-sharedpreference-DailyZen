@@ -1,0 +1,16 @@
+<resources>
+    <!-- Main app theme (Light) -->
+    <style name="Theme.DailyZen" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/dz_primary_gold</item>
+        <item name="colorOnPrimary">@color/dz_on_primary</item>
+        <item name="colorSecondary">@color/dz_primary_dark</item>
+        <item name="colorOnSecondary">@color/dz_on_primary</item>
+
+        <item name="android:colorBackground">@color/dz_bg_light</item>
+        <item name="colorSurface">@color/dz_bg_light</item>
+        <item name="colorOnSurface">@color/dz_charcoal</item>
+    </style>
+
+    <!-- Alias so @style/DailyZen also resolves -->
+    <style name="DailyZen" parent="Theme.DailyZen"/>
+</resources>

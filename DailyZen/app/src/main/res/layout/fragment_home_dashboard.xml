@@ -1,0 +1,616 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_habits_gradient"
+    android:fillViewport="true"
+    android:overScrollMode="ifContentScrolls">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="16dp" android:paddingTop="0dp"     android:maxWidth="600dp"
+        android:layout_gravity="center_horizontal"> <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarTop"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/transparent"
+        android:elevation="0dp"
+        android:paddingHorizontal="16dp" app:title="Home"
+        app:titleCentered="true"
+        app:titleTextColor="@color/dz_charcoal" />
+
+        <TextView
+            android:id="@+id/tvGreeting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hi!"
+            android:textStyle="bold"
+            android:textSize="20sp"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/dz_charcoal"
+            android:layout_gravity="center_horizontal"/> <TextView
+            android:id="@+id/tvGreetingSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Have a focused, calm day ✨"
+            android:textSize="13sp"
+            android:textColor="@color/dz_charcoal"
+            android:layout_marginTop="2dp"
+            android:layout_gravity="center_horizontal"/> <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginHorizontal="16dp" android:foreground="?attr/selectableItemBackground"
+            app:cardUseCompatPadding="true"
+            app:cardPreventCornerOverlap="true"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="#14000000">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:id="@+id/tvHydrationTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Hydration"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:textColor="@color/dz_charcoal"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvHydrationCompletedBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:text="COMPLETED"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/white"
+                        android:background="@drawable/bg_completed_badge"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toEndOf="@id/tvHydrationTitle"
+                        app:layout_constraintTop_toTopOf="@id/tvHydrationTitle"
+                        app:layout_constraintBottom_toBottomOf="@id/tvHydrationTitle"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenHydration"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="View"
+                        android:textAllCaps="false"
+                        app:icon="@drawable/ic_round_water"
+                        app:iconPadding="8dp"
+                        app:iconGravity="textStart"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/dz_neutral_gray"
+                        app:iconTint="@color/dz_charcoal"
+                        app:rippleColor="#1A000000"
+                        app:backgroundTint="@android:color/transparent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/tvHydrationAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 / 2000 ml"
+                    android:textColor="@color/dz_neutral_gray" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressHydration"
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="10dp"
+                    android:max="100"
+                    app:indicatorColor="@color/dz_primary_gold"
+                    app:trackColor="#22000000"
+                    app:trackThickness="12dp"
+                    app:trackCornerRadius="12dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="end"
+                    android:layout_marginTop="12dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAdd250"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="+250 ml"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        app:backgroundTint="@color/dz_primary_gold"
+                        app:rippleColor="#22FFFFFF"
+                        app:cornerRadius="14dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnResetWater"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Reset"
+                        android:textAllCaps="false"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/dz_neutral_gray"
+                        app:icon="@android:drawable/ic_menu_revert"
+                        app:iconPadding="8dp"
+                        app:iconGravity="textStart"
+                        app:iconTint="@color/dz_charcoal"
+                        app:backgroundTint="@android:color/transparent" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginHorizontal="16dp" android:foreground="?attr/selectableItemBackground"
+            app:cardUseCompatPadding="true"
+            app:cardPreventCornerOverlap="true"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="#14000000">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvHabitsTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Habits"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:textColor="@color/dz_charcoal"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvHabitsCompletedBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:text="COMPLETED"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/white"
+                        android:background="@drawable/bg_completed_badge"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toEndOf="@id/tvHabitsTitle"
+                        app:layout_constraintTop_toTopOf="@id/tvHabitsTitle"
+                        app:layout_constraintBottom_toBottomOf="@id/tvHabitsTitle"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenHabits"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="View"
+                        android:textAllCaps="false"
+                        app:icon="@drawable/ic_round_check"
+                        app:iconPadding="8dp"
+                        app:iconGravity="textStart"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/dz_neutral_gray"
+                        app:iconTint="@color/dz_charcoal"
+                        app:rippleColor="#1A000000"
+                        app:backgroundTint="@android:color/transparent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/tvHabitsPercent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0%"
+                    android:textStyle="bold"
+                    android:textSize="28sp"
+                    android:textColor="@color/dz_primary_gold"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/tvHabitsSub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Today: 0 / 0 units"
+                    android:textColor="@color/dz_neutral_gray" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressHabits"
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="10dp"
+                    android:max="100"
+                    app:indicatorColor="@color/dz_primary_gold"
+                    app:trackColor="#22000000"
+                    app:trackThickness="12dp"
+                    app:trackCornerRadius="12dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginHorizontal="16dp" android:foreground="?attr/selectableItemBackground"
+            app:cardUseCompatPadding="true"
+            app:cardPreventCornerOverlap="true"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="#14000000">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvMonthMood"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Moods"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:textColor="@color/dz_charcoal" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenMoods"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="View"
+                        android:textAllCaps="false"
+                        app:icon="@drawable/ic_round_mood"
+                        app:iconPadding="8dp"
+                        app:iconGravity="textStart"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/dz_neutral_gray"
+                        app:iconTint="@color/dz_charcoal"
+                        app:rippleColor="#1A000000"
+                        app:backgroundTint="@android:color/transparent" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/pieMiniContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="10dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardSteps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginHorizontal="16dp" android:foreground="?attr/selectableItemBackground"
+            app:cardUseCompatPadding="true"
+            app:cardPreventCornerOverlap="true"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="#14000000">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:id="@+id/tvStepsTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Steps"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:textColor="@color/dz_charcoal"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvStepsCompletedBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:text="COMPLETED"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/white"
+                        android:background="@drawable/bg_completed_badge"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toEndOf="@id/tvStepsTitle"
+                        app:layout_constraintTop_toTopOf="@id/tvStepsTitle"
+                        app:layout_constraintBottom_toBottomOf="@id/tvStepsTitle"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenSteps"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="View"
+                        android:textAllCaps="false"
+                        app:icon="@android:drawable/ic_menu_agenda"
+                        app:iconPadding="8dp"
+                        app:iconGravity="textStart"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/dz_neutral_gray"
+                        app:backgroundTint="@android:color/transparent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/btnStepsGoal" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnStepsGoal"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Set goal"
+                        android:textAllCaps="false"
+                        app:icon="@android:drawable/ic_menu_edit"
+                        app:iconPadding="8dp"
+                        app:iconGravity="textStart"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/dz_neutral_gray"
+                        app:backgroundTint="@android:color/transparent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/tvSteps"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 / 8000"
+                    android:textStyle="bold"
+                    android:textSize="22sp"
+                    android:textColor="@color/dz_primary_gold"
+                    android:layout_marginTop="6dp" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressSteps"
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="8dp"
+                    android:max="100"
+                    app:indicatorColor="@color/dz_primary_gold"
+                    app:trackColor="#22000000"
+                    app:trackThickness="12dp"
+                    app:trackCornerRadius="12dp" />
+
+                <TextView
+                    android:id="@+id/tvStepsSub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Counting with device sensor"
+                    android:textColor="@color/dz_neutral_gray"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardEating"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginHorizontal="16dp" android:foreground="?attr/selectableItemBackground"
+            app:cardUseCompatPadding="true"
+            app:cardPreventCornerOverlap="true"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="#14000000">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:id="@+id/tvEatingTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Eating habits"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:textColor="@color/dz_charcoal"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvEatingCompletedBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:text="GOAL MET"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/white"
+                        android:background="@drawable/bg_completed_badge"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toEndOf="@id/tvEatingTitle"
+                        app:layout_constraintTop_toTopOf="@id/tvEatingTitle"
+                        app:layout_constraintBottom_toBottomOf="@id/tvEatingTitle"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenEating"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="View"
+                        android:textAllCaps="false"
+                        app:icon="@android:drawable/ic_menu_agenda"
+                        app:iconPadding="8dp"
+                        app:iconGravity="textStart"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/dz_neutral_gray"
+                        app:backgroundTint="@android:color/transparent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/btnEatingReset" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEatingReset"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Reset"
+                        android:textAllCaps="false"
+                        app:icon="@android:drawable/ic_menu_revert"
+                        app:iconPadding="8dp"
+                        app:iconGravity="textStart"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/dz_neutral_gray"
+                        app:backgroundTint="@android:color/transparent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/tvEatingSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Healthy 0 • Neutral 0 • Treat 0"
+                    android:textStyle="bold"
+                    android:textColor="@color/dz_charcoal"
+                    android:layout_marginTop="6dp" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressEating"
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="8dp"
+                    android:max="100"
+                    app:indicatorColor="@color/dz_primary_gold"
+                    app:trackColor="#22000000"
+                    app:trackThickness="12dp"
+                    app:trackCornerRadius="12dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="10dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEatHealthy"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Healthy"
+                        android:textAllCaps="false"
+                        app:backgroundTint="@color/dz_primary_gold"
+                        android:textColor="@android:color/white"
+                        app:cornerRadius="14dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEatNeutral"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Neutral"
+                        android:textAllCaps="false"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/dz_neutral_gray"
+                        app:backgroundTint="@android:color/transparent" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEatTreat"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Treat"
+                        android:textAllCaps="false"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/dz_neutral_gray"
+                        app:backgroundTint="@android:color/transparent" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="32dp" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

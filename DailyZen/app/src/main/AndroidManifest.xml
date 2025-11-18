@@ -1,0 +1,65 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permissions must go BEFORE <application> -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+
+    <!-- Optional features for step tracking -->
+    <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.stepdetector" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.DailyZen">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Hydration Reminder Receiver -->
+        <receiver
+            android:name=".HydrationReceiver"
+            android:exported="false" />
+
+        <!-- Auth -->
+        <activity android:name=".LoginpageActivity" android:exported="false"  />
+        <activity android:name=".SignuppageActivity" android:exported="false" />
+
+        <!-- Host -->
+        <activity android:name=".HomeActivity" android:exported="false" />
+
+        <!-- Onboarding screens -->
+        <activity android:name=".Onboardingscreen3Activity" android:exported="false" />
+        <activity android:name=".Onboardingscreen2Activity" android:exported="false" />
+        <activity android:name=".Onboardnigscreen1Activity" android:exported="false" />
+
+        <!-- Others -->
+        <activity android:name=".HabitDetailActivity" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".ProfileActivity" android:exported="false" />
+
+        <activity android:name=".StepsActivity" android:exported="false" />
+        <activity android:name=".EatingActivity" android:exported="false" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+
+
+    </application>
+</manifest>

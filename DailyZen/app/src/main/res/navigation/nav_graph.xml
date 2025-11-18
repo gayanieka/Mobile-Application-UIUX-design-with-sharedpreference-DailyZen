@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.example.dailyzen.HomeFragment"
+        android:label="Home" />
+
+    <fragment
+        android:id="@+id/nav_hydration"
+        android:name="com.example.dailyzen.HydrationFragment"
+        android:label="Hydration" />
+
+    <fragment
+        android:id="@+id/nav_habits"
+        android:name="com.example.dailyzen.HabitsFragment"
+        android:label="Habits" />
+
+    <fragment
+        android:id="@+id/nav_mood"
+        android:name="com.example.dailyzen.MoodFragment"
+        android:label="Mood" />
+
+    <fragment
+        android:id="@+id/nav_steps"
+        android:name="com.example.dailyzen.StepsFragment"
+        android:label="Steps" />
+
+    <fragment
+        android:id="@+id/nav_eating"
+        android:name="com.example.dailyzen.EatingFragment"
+        android:label="Eating" />
+</navigation>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- These ids are referenced by bottomNav.selectedItemId and must exist in the nav graph -->
+    <item
+        android:id="@+id/nav_home"
+        android:title="Home"
+        android:icon="@drawable/ic_home"/>
+
+    <item
+        android:id="@+id/nav_habits"
+        android:title="Habits"
+        android:icon="@drawable/ic_habit"/>
+
+    <item
+        android:id="@+id/nav_mood"
+        android:title="Mood"
+        android:icon="@drawable/ic_mood"/>
+
+    <item
+        android:id="@+id/nav_hydration"
+        android:title="Hydration"
+        android:icon="@drawable/ic_water"/>
+
+</menu>

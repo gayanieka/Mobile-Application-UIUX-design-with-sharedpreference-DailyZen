@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.DailyZen" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/dz_primary_gold</item>
+        <item name="colorOnPrimary">@color/dz_on_primary</item>
+
+        <item name="android:colorBackground">#121212</item>
+        <item name="colorSurface">#1C1C1C</item>
+        <item name="colorOnSurface">@color/dz_neutral_gray</item>
+    </style>
+
+    <style name="DailyZen" parent="Theme.DailyZen"/>
+</resources>

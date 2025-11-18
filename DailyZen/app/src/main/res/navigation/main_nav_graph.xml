@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.example.dailyzen.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home_dashboard" />
+
+    <fragment
+        android:id="@+id/nav_habits"
+        android:name="com.example.dailyzen.HabitsFragment"
+        android:label="Habits"
+        tools:layout="@layout/fragment_habits" />
+
+    <fragment
+        android:id="@+id/nav_mood"
+        android:name="com.example.dailyzen.MoodFragment"
+        android:label="Mood"
+        tools:layout="@layout/fragment_mood" />
+
+    <!-- NEW: Must match your menu item id exactly -->
+    <fragment
+        android:id="@+id/nav_hydration"
+        android:name="com.example.dailyzen.HydrationFragment"
+        android:label="Hydration"
+        tools:layout="@layout/fragment_hydration" />
+</navigation>

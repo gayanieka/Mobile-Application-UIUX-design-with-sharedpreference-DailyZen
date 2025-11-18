@@ -1,0 +1,24 @@
+<resources>
+    <!-- Brand -->
+    <color name="dz_primary_gold">#D4AF37</color>
+    <color name="dz_primary_dark">#B08C2A</color>
+    <color name="dz_on_primary">#FFFFFF</color>
+
+    <!-- Neutrals -->
+    <color name="dz_bg_light">#FFFFFF</color>
+    <color name="dz_neutral_gray">#F5F5F5</color>
+    <color name="dz_charcoal">#2C2C2C</color>
+    <color name="dz_charcoal_60">#992C2C2C</color>
+
+    <!-- States -->
+    <color name="dz_success">#6E8B3D</color>
+    <color name="dz_error">#C75C5C</color>
+
+    <!-- Legacy aliases -->
+    <color name="white">@color/dz_bg_light</color>
+    <color name="black">@color/dz_charcoal</color>
+    <color name="lightblue">@color/dz_neutral_gray</color>
+    <color name="darkblue">@color/dz_primary_gold</color>
+    <color name="graylight">@color/dz_neutral_gray</color>
+    <color name="ash">#9E9E9E</color>
+</resources>
